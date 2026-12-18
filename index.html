@@ -1,29 +1,30 @@
 <!doctype html>
-<html lang="en" data-motion="off">
+<html lang="en" data-type="software" data-motion="off" data-radius="round">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090b">
-  <meta name="description" content="A little less scattered. A lot more focused. FocoNow brings tasks, Pomodoro sessions, daily notes, and insights together in a private workspace for Mac.">
-  <meta property="og:title" content="FocoNow — Make room for what matters.">
-  <meta property="og:description" content="Plan your day. Find your focus. See your progress. A free, local-first workspace for Mac.">
-  <meta property="og:image" content="https://mythosbrain.github.io/foconow-site/assets/tasks-focus-preview.jpg">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#090a0b">
+  <title>FocoNow — Focus timer and daily planner for Mac</title>
+  <meta name="description" content="Plan your day, focus for 25 minutes, and see where your time goes. A free Pomodoro timer and daily planner that keeps your work on your Mac.">
+  <meta property="og:title" content="FocoNow — Make your time count.">
+  <meta property="og:description" content="A free focus timer, calendar, and daily planner for Mac. No account required.">
+  <meta property="og:image" content="https://mythosbrain.github.io/foconow-site/assets/my-day-preview.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mythosbrain.github.io/foconow-site/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://mythosbrain.github.io/foconow-site/">
-  <title>FocoNow — Make room for what matters.</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/motion/motion.css">
   <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/preview.js" defer></script>
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script type="module" src="assets/motion/motion.js"></script>
+  <script defer src="assets/preview.js"></script>
+  <script defer src="assets/dial.js"></script>
 </head>
-<body>
-  <div class="spatial-backdrop" aria-hidden="true">
-    <div class="spatial-grid"></div>
-    <div class="ambient-plane ambient-plane-one"></div>
-    <div class="ambient-plane ambient-plane-two"></div>
-    <div class="ambient-orbit"></div>
-  </div>
+<body id="top">
+  <!-- FocoNow for Mac. Live product stage, original 3D dial, liquid type on the download heading. -->
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
@@ -33,107 +34,154 @@
     <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.7 3.7c.8-1 1.3-2.3 1.1-3.7-1.2.1-2.6.8-3.4 1.7-.8.9-1.4 2.2-1.2 3.5 1.3.1 2.6-.6 3.5-1.5ZM20.5 17.1c-.5 1.1-.8 1.6-1.4 2.6-.9 1.3-2.1 3-3.6 3-1.3 0-1.7-.8-3.5-.8-1.7 0-2.2.8-3.5.8-1.5.1-2.7-1.5-3.6-2.8-2.5-3.5-3-8-1.5-10.4 1-1.7 2.6-2.6 4.2-2.6 1.4 0 2.3.8 3.5.8 1.2 0 2-.8 3.6-.8 1.4 0 2.9.8 3.9 2-3.4 1.9-2.8 6.8 1.9 8.2Z"/></symbol>
+
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.3" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M8 14l-3 3 3 3m-2-3c11 3 17-3 16-6-2-6-20-6-20 1"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.63 22.42c.57.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.95.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.49 4.49 0 0 1 1.18 3.1c0 4.42-2.7 5.39-5.26 5.68.4.36.78 1.06.78 2.14v3.16c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
   </svg>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#" aria-label="FocoNow home"><img src="assets/mark.svg" width="34" height="34" alt="">FocoNow<span class="mac-tag">for Mac</span></a>
-      <nav aria-label="Main navigation">
-        <a class="nav-text" href="#workspace">The workspace</a>
-        <a class="nav-text" href="#privacy">Your privacy</a>
-        <a class="nav-text" href="https://github.com/mythosbrain/foconow">GitHub <span aria-hidden="true">↗</span></a>
-        <button class="motion-toggle motion-toggle-header" type="button" aria-pressed="false" hidden><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">Pause motion</span></button>
-        <a class="button button-small button-glass" href="#install">Get FocoNow <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <header class="nav">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">FocoNow</a>
+      <nav id="links" aria-label="Main">
+        <a href="#workspace">Overview</a><a href="#sounds">Sounds</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
       </nav>
+      <div class="utilities">
+        <a class="github" href="https://github.com/mythosbrain/foconow" aria-label="Source code on GitHub"><svg aria-hidden="true"><use href="#git"/></svg></a>
+        <a class="button mini" href="#install">Get FocoNow <svg aria-hidden="true"><use href="#up"/></svg></a>
+        <button id="menu" aria-label="Open navigation" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
+      </div>
     </div>
   </header>
-
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <a class="release-pill" href="https://github.com/mythosbrain/foconow/releases/tag/v1.19.0"><span class="status-dot"></span> Meet the new FocoNow <span class="pill-version">1.19</span><span aria-hidden="true">↗</span></a>
-      <div class="hero-art" aria-hidden="true">
-        <div class="glass-scene">
-          <div class="orbit orbit-back"><span></span></div>
-          <div class="glass-emblem">
-            <div class="glass-layer glass-back"></div>
-            <div class="glass-layer glass-middle"></div>
-            <div class="glass-layer glass-front"><img src="assets/mark.svg" width="66" height="66" alt=""></div>
+    <section class="hero" data-enter aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="copy">
+          <a class="version" href="#sounds"><i></i> New in v1.21 <span></span> Smart check-ins <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <h1 id="hero-title">Make your<br>time count<em>.</em></h1>
+          <p>A private daily planner and focus timer for Mac. Pick a task and give it 25 minutes.</p>
+          <div class="actions">
+            <a class="button primary" href="downloads/FocoNow-Mac-v1.21.0.dmg" download><svg aria-hidden="true"><use href="#apple"/></svg>Download for Mac</a>
+            <a class="button secondary" href="#workspace">Explore the app <svg aria-hidden="true"><use href="#down"/></svg></a>
           </div>
-          <div class="orbit orbit-front"><span></span></div>
-          <div class="emblem-shadow"></div>
+          <p class="compat">Free preview <b>·</b> macOS 13+ <b>·</b> Apple silicon</p>
+        </div>
+        <div class="stage" data-visual data-enter-media>
+          <div class="halo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="shadow"></div>
+          <div class="instrument">
+            <canvas id="dial" aria-hidden="true"></canvas>
+            <div class="fallback" aria-hidden="true"><div><small>FOCUS</small><span>25:00</span><strong>▶</strong></div></div>
+            <button type="button" class="timer-hit" aria-label="Start 25-minute focus timer" aria-describedby="hint"></button>
+            <output class="sr" id="time" role="timer" aria-live="off">25:00</output>
+          </div>
+          <div class="timer-tools" hidden>
+            <button id="toggle-timer">Pause timer</button><button id="reset">Reset</button>
+          </div>
+        </div>
+        <div class="floor">
+          <a href="#workspace" class="explore"><svg aria-hidden="true"><use href="#down"/></svg> Scroll to explore</a>
+          <span id="hint"><svg aria-hidden="true"><use href="#rotate"/></svg> Drag to rotate <b>·</b> Click to start</span>
+          <button type="button" id="motion" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#pause"/></svg><span>Pause motion</span></button>
         </div>
       </div>
-      <h1 id="hero-title">Make room for<br><span>what matters.</span></h1>
-      <p class="lead">A little less scattered. A lot more focused.<br>Bring your tasks, focus time, and daily reflections<br class="desktop-break"> together in one calm workspace.</p>
-      <div class="hero-actions">
-        <a class="button button-bright" href="downloads/FocoNow-Mac-v1.19.0.dmg" download><svg aria-hidden="true"><use href="#apple"/></svg> Download for Mac <svg class="download-icon" aria-hidden="true"><use href="#download"/></svg></a>
-        <a class="button button-ghost" href="#workspace">Take a look <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <p class="compatibility">Free preview <span>·</span> Apple silicon <span>·</span> macOS 13+</p><p class="launch-help-link"><a href="#first-launch">First time installing? Read the opening guide ↗</a></p>
-      <button class="motion-toggle" type="button" aria-pressed="false" hidden><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">Pause motion</span></button>
     </section>
-
-    <section class="workspace wrap" id="workspace" aria-label="Explore the FocoNow workspace">
-      <div class="preview-controls" hidden>
-        <div role="tablist" aria-label="App screenshots">
-          <button type="button" id="tab-focus" role="tab" aria-selected="true" aria-controls="preview-content" data-view="focus"><svg aria-hidden="true"><use href="#check"/></svg> Tasks &amp; Focus</button>
-          <button type="button" id="tab-day" role="tab" aria-selected="false" aria-controls="preview-content" tabindex="-1" data-view="day"><svg aria-hidden="true"><use href="#sun"/></svg> My Day</button>
-          <button type="button" id="tab-room" role="tab" aria-selected="false" aria-controls="preview-content" tabindex="-1" data-view="room"><svg aria-hidden="true"><use href="#clock"/></svg> Focus Space</button>
-          <button type="button" id="tab-insights" role="tab" aria-selected="false" aria-controls="preview-content" tabindex="-1" data-view="insights"><svg aria-hidden="true"><use href="#book"/></svg> Insights</button>
+    <section id="workspace" class="section" aria-labelledby="workspace-title">
+      <div class="wrap product">
+        <div class="intro">
+          <h2 id="workspace-title">Your day in FocoNow.</h2>
+          <div class="view-switcher" role="tablist" aria-label="Explore the app">
+            <button role="tab" id="tab-day" data-view="day" aria-controls="preview-content" aria-selected="true" tabindex="0">My Day</button>
+<button role="tab" id="tab-focus" data-view="focus" aria-controls="preview-content" aria-selected="false" tabindex="-1">Tasks &amp; Focus</button>
+<button role="tab" id="tab-calendar" data-view="calendar" aria-controls="preview-content" aria-selected="false" tabindex="-1">Calendar</button>
+<button role="tab" id="tab-room" data-view="room" aria-controls="preview-content" aria-selected="false" tabindex="-1">Focus Space</button>
+<button role="tab" id="tab-insights" data-view="insights" aria-controls="preview-content" aria-selected="false" tabindex="-1">Insights</button>
+          </div>
+        </div>
+        <div class="tour" role="tabpanel" id="preview-content" aria-labelledby="tab-day">
+          <div class="view-copy">
+            <span class="kicker" id="preview-label">My Day</span>
+            <h3 id="view-title">Which task comes first?</h3>
+            <p id="preview-description">Start with overdue tasks, then see today’s deadlines and priorities. Choose Focus next to start a timer for the first task.</p>
+            <a id="preview-full" class="text-link" href="assets/my-day.png" target="_blank" rel="noopener">View full screen <svg aria-hidden="true"><use href="#up"/></svg></a>
+          </div>
+          <div class="app-frame">
+            <div class="app-bar"><i></i><i></i><i></i><span>FocoNow</span></div>
+            <img id="preview-image" width="1600" height="1200" src="assets/my-day-preview.jpg" alt="My Day showing tasks, a live timer and daily review.">
+          </div>
         </div>
       </div>
-      <div class="preview-stage"><div class="app-window">
-        <div class="app-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span id="preview-label">Tasks &amp; Focus</span><span class="preview-note">FocoNow for Mac</span></div>
-        <div id="preview-content" tabindex="0"><img id="preview-image" src="assets/tasks-focus-preview.jpg" width="1600" height="1063" fetchpriority="high" alt="FocoNow Tasks and Focus, with a prioritized task list and a Pomodoro timer in a dark glass interface."></div>
-      </div>
-      </div>
-      <div class="preview-caption"><p id="preview-description">A clear plan. One next step. Everything you need to get going.</p><a id="preview-full" href="assets/tasks-focus.png" target="_blank" rel="noopener">Full screenshot <span aria-hidden="true">↗</span></a></div>
-      <div class="trust-strip"><span><svg aria-hidden="true"><use href="#lock"/></svg> Stored on your Mac</span><span><svg aria-hidden="true"><use href="#check"/></svg> No account needed</span><span><svg aria-hidden="true"><use href="#clock"/></svg> Works offline</span></div>
     </section>
-
-    <section class="rhythm wrap section-space" aria-labelledby="rhythm-title">
-      <div class="section-heading"><div><p class="eyebrow">A rhythm that feels right</p><h2 id="rhythm-title">Your whole day.<br><span>A little more intentional.</span></h2></div><p class="section-lead">From the first priority to the last thought,<br>give each part of your day a place.</p></div>
-      <div class="card-grid">
-        <article class="feature-card depth-surface"><div class="card-top"><span class="eyebrow">01 / Make a plan</span><svg aria-hidden="true"><use href="#sun"/></svg></div><h3>Less in your head.<br>More on your list.</h3><p>Set a daily target, add task deadlines, and see how much focus time your plan needs.</p><div class="task-demo" aria-label="Illustrative daily task list"><div class="demo-label">TODAY’S PRIORITIES <span>1 / 3</span></div><div class="demo-task completed"><span class="demo-checkbox">✓</span><span>Make a little space</span><span>✓</span></div><div class="demo-task"><span class="demo-checkbox"></span><span>Bring an idea to life</span><span>☆</span></div><div class="demo-task"><span class="demo-checkbox"></span><span>Take a proper break</span><span>☆</span></div><div class="demo-progress"><span></span></div></div></article>
-        <article class="feature-card focus-card depth-surface"><div class="card-top"><span class="eyebrow">02 / Find your focus</span><svg aria-hidden="true"><use href="#clock"/></svg></div><h3>One task.<br>Your full attention.</h3><p>Settle into a Pomodoro session. Take a real break. Let the timer and sounds keep the rhythm.</p><div class="timer-demo" aria-label="Illustrative 25 minute focus session"><div class="timer-ring"><span>MAKE A LITTLE SPACE</span><strong>25:00</strong><span>ONE THING AT A TIME</span></div></div></article>
-        <article class="feature-card depth-surface"><div class="card-top"><span class="eyebrow">03 / Close the loop</span><svg aria-hidden="true"><use href="#book"/></svg></div><h3>A few words.<br>A clearer tomorrow.</h3><p>Capture the small wins and what you learned. End the day with a reflection, not another open tab.</p><div class="journal-demo" aria-label="Example daily reflection"><span class="demo-label">A MOMENT FOR YOURSELF</span><p>What went well today?</p><blockquote>Made progress on the thing I kept putting off. A little focus went a long way.</blockquote><div><span class="status-dot"></span> Just for you. Saved on your Mac.</div></div></article>
+    <section id="sounds" class="section" aria-labelledby="sound-title">
+      <div class="wrap studio">
+        <div>
+          <span class="kicker">Focus check-ins</span>
+          <h2 id="sound-title">Still studying?</h2>
+          <p>Halfway through a session, FocoNow can ask if you’re still focused. Keep going or pause right from the notification.</p>
+          <p>Pick a sound for the end of your session. Both kinds of break use a second, distinct chime.</p>
+          <div class="tones" role="group" aria-label="Alarm sound">
+            <button data-tone="" aria-pressed="true">Classic</button><button data-tone="Glass" aria-pressed="false">Glass</button><button data-tone="Dusk" aria-pressed="false">Dusk</button>
+          </div>
+        </div>
+        <div class="soundstage">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <div class="listen" role="group" aria-label="Listen to a sound">
+            <button data-cue="FocusFinished"><svg aria-hidden="true"><use href="#play"/></svg>Focus</button>
+            <button data-cue="BreakFinished"><svg aria-hidden="true"><use href="#play"/></svg>Break</button>
+            <button data-cue="CheckIn"><svg aria-hidden="true"><use href="#play"/></svg>Check-in</button>
+          </div>
+          <div class="audio-status" role="status"></div>
+        </div>
       </div>
     </section>
-
-    <section class="insights-section wrap section-space" aria-labelledby="insights-title">
-      <div class="insights-copy"><p class="eyebrow">See the time you put in</p><h2 id="insights-title">Small sessions.<br><span>Visible progress.</span></h2><p>It’s easy to forget what you’ve done. FocoNow keeps track of your focus sessions so you can see your hours, your patterns, and the work adding up.</p><ul class="feature-list"><li><svg aria-hidden="true"><use href="#check"/></svg> Daily focus hours and session history</li><li><svg aria-hidden="true"><use href="#check"/></svg> A wider view with 7- and 30-day trends</li><li><svg aria-hidden="true"><use href="#check"/></svg> Tasks completed alongside time spent</li></ul><a class="text-link" href="assets/insights.png" target="_blank" rel="noopener">Explore the Insights screen <span aria-hidden="true">↗</span></a></div>
-      <div class="insights-visual depth-surface"><img src="assets/insights-preview.jpg" alt="FocoNow Insights showing focus hours, completed sessions, and a daily activity chart with sample data." width="1600" height="1063" loading="lazy"><span class="image-note">Actual app · Sample data</span></div>
-    </section>
-
-    <section class="extras wrap" aria-label="Made for your Mac"><div><span class="small-icon">⌘</span><h3>Always within reach</h3><p>Quick actions, a menu bar timer, and desktop widgets that keep your day in view.</p></div><div><span class="small-icon">◐</span><h3>At home on your Mac</h3><p>Soft glass surfaces, light and dark themes, and space to focus on what’s next.</p></div><div><svg class="small-icon" aria-hidden="true"><use href="#lock"/></svg><h3>Your choice, at every step</h3><p>Optional reminders and iPhone Screen Time tools, with permissions explained up front.</p></div></section>
-
-    <section class="privacy wrap section-space" id="privacy" aria-labelledby="privacy-title"><div class="privacy-panel depth-surface"><div class="privacy-sculpture" aria-hidden="true"><div class="security-orbit"></div><div class="privacy-mark"><i></i><i></i><svg><use href="#lock"/></svg></div></div><p class="eyebrow">Personal. Private. Yours.</p><h2 id="privacy-title">Your day is your business.<br><span>Let’s keep it that way.</span></h2><p class="privacy-lead">Your tasks, journal, and focus history are stored on your Mac.<br class="desktop-break"> No FocoNow account. No analytics. No ads.</p><div class="privacy-points"><span><svg aria-hidden="true"><use href="#check"/></svg> Core tools work offline</span><span><svg aria-hidden="true"><use href="#check"/></svg> Optional permissions</span><span><svg aria-hidden="true"><use href="#check"/></svg> Source on GitHub</span></div><p class="privacy-footnote">Using the optional iPhone Screen Time tools? Apple handles device syncing; FocoNow reads the available report on your Mac.</p></div></section>
-
-    <section class="faq wrap section-space" aria-labelledby="faq-title"><div><p class="eyebrow">A few good questions</p><h2 id="faq-title">Before you<br><span>make yourself at home.</span></h2></div><div class="faq-list">
-      <details><summary>Is FocoNow free?<span aria-hidden="true">+</span></summary><p>Yes. The current Mac preview is free to download and use. You don’t need an account to plan your day, focus, or write in your journal.</p></details>
+    <section id="privacy" class="section" aria-labelledby="privacy-title">
+      <div class="wrap answers">
+        <div><span class="kicker">Privacy</span><h2 id="privacy-title">Your plans stay on your Mac.</h2>
+          <p>Your tasks, journal, and focus history work offline without an account. If you connect iPhone Screen Time, Apple handles device syncing. FocoNow reads the report on your Mac.</p>
+          <a class="text-link" href="https://github.com/mythosbrain/foconow">Read the source on GitHub <svg aria-hidden="true"><use href="#up"/></svg></a>
+        </div>
+        <div id="faq"><h3>Questions about FocoNow</h3>
+          <details><summary>Is FocoNow free?<span aria-hidden="true">+</span></summary><p>Yes. The current Mac preview is free to download and use. You don’t need an account to plan your day, focus, or write in your journal.</p></details>
       <details><summary>Will it run on my Mac?<span aria-hidden="true">+</span></summary><p>This download is for Apple silicon Macs (M1 or later) running macOS 13 or newer. Desktop widgets need macOS 14 or newer. An Intel build is not included in this release.</p></details>
       <details><summary>Does the timer work when I close the window?<span aria-hidden="true">+</span></summary><p>Yes. FocoNow keeps running in the menu bar when you close its main window, so your timer and completion sounds can keep working. Quitting the app stops it from running.</p></details>
       <details><summary>Can I back up my workspace?<span aria-hidden="true">+</span></summary><p>Yes. Open Settings &amp; backup → Export complete backup to save your tasks, journals, bad habits, focus history, preferences, and imported Screen Time reports in one file. Restores keep a safety copy. Backup files are not encrypted, so keep them private.</p></details>
       <details><summary>Do I have to allow all the permissions?<span aria-hidden="true">+</span></summary><p>No. Start with tasks, focus, and your journal. The welcome flow explains optional notifications, launch at login, and access for the iPhone Screen Time tools. You can skip them and revisit them later.</p></details>
       <details><summary>Why might macOS ask for approval?<span aria-hidden="true">+</span></summary><p>This is an early preview, locally signed and not yet notarized by Apple. macOS may block the first launch. Follow our <a href="#first-launch">step-by-step first-launch guide</a>, or review <a href="https://support.apple.com/102445">Apple’s instructions for opening an app from an unidentified developer</a>, and only proceed if you trust the download.</p></details>
-    </div></section>
 
-    <section class="install wrap section-space" id="install" aria-labelledby="install-title"><div class="install-panel depth-surface"><div class="install-sculpture" aria-hidden="true"><div class="install-platform"></div><div class="install-platform platform-bottom"></div><img class="install-mark" src="assets/mark.svg" width="64" height="64" alt=""></div><p class="eyebrow">A little space for a better day</p><h2 id="install-title">Make your time<br><span>feel well spent.</span></h2><p>Your next good day can start with one small plan.</p><a class="button button-bright" href="downloads/FocoNow-Mac-v1.19.0.dmg" download><svg aria-hidden="true"><use href="#apple"/></svg> Get FocoNow for Mac <svg class="download-icon" aria-hidden="true"><use href="#download"/></svg></a><p class="compatibility">Free preview 1.19.0 · Apple silicon · macOS 13+</p><ol class="install-steps"><li><span>1</span>Open the .dmg</li><li><span>2</span>Drag to Applications</li><li><span>3</span>Open from Applications</li></ol><aside class="first-launch" id="first-launch" aria-labelledby="first-launch-title">
+        </div>
+      </div>
+    </section>
+    <section id="install" class="section" aria-labelledby="install-title">
+      <div class="wrap install">
+        <img src="assets/mark.svg" width="70" height="70" alt="">
+        <h2 id="install-title" data-moment="liquid-type">Get FocoNow for Mac.</h2>
+        <p>Free preview 1.21.0 · Apple silicon · macOS 13 or later</p>
+        <a class="button primary" href="downloads/FocoNow-Mac-v1.21.0.dmg" download><svg aria-hidden="true"><use href="#apple"/></svg>Download for Mac</a>
+        <ol><li>Open the DMG</li><li>Drag FocoNow into Applications</li><li>Open FocoNow</li></ol>
+        <p class="caution">This preview is locally signed and hasn’t been notarized by Apple.</p>
+        <div class="download-links"><a href="#first-launch">First launch help</a><a href="downloads/FocoNow-Mac-v1.21.0.dmg.sha256" download>SHA-256 checksum</a><a href="https://github.com/mythosbrain/foconow/releases">GitHub releases ↗</a></div>
+        <details id="first-launch"><summary>Having trouble opening FocoNow?<span aria-hidden="true">+</span></summary><aside class="first-launch" aria-labelledby="first-launch-title">
         <p class="eyebrow">First launch on Mac</p>
         <h3 id="first-launch-title">Seeing “Apple could not verify FocoNow”?</h3>
-        <p>This preview isn’t notarized by Apple yet, so macOS may block its first launch. If you trust your download from this website or our <a href="https://github.com/mythosbrain/foconow/releases">GitHub releases</a>, follow these steps:</p>
+        <p>This preview isn’t notarized by Apple yet, so macOS may block its first launch. If you trust your download from this website or our <a href="https://github.com/mythosbrain/foconow/releases">GitHub releases</a>, follow these steps.</p>
         <ol>
           <li><strong>Try opening FocoNow</strong> from Applications, then dismiss the warning with Done (or Cancel).</li>
           <li>Open <strong>System Settings → Privacy &amp; Security</strong> and scroll to the Security section.</li>
           <li>Find the message about FocoNow and click <strong>Open Anyway</strong>. Authenticate if asked, then confirm <strong>Open</strong>.</li>
         </ol>
         <p class="first-launch-note">Your Mac remembers this exception. You do not need to turn off global Mac security.</p>
-        <div class="terminal-guide" aria-labelledby="terminal-title"><h3 id="terminal-title">Still blocked? Copy and open.</h3><div class="command-box"><label for="launch-command">First-launch command</label><textarea id="launch-command" rows="3" readonly spellcheck="false">xattr -dr com.apple.quarantine "/Applications/FocoNow.app" &amp;&amp; open "/Applications/FocoNow.app"</textarea><button class="button button-glass copy-command" type="button" hidden>Copy command</button></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p><p>Press <strong>⌘ Space</strong>, open <strong>Terminal</strong>, paste with <strong>⌘ V</strong>, then press <strong>Return</strong>.</p><p class="command-explanation">For your trusted FocoNow copy in Applications only. Removes its quarantine; does not scan the app or disable global security.</p></div><details><summary>Don’t see Open Anyway?<span aria-hidden="true">+</span></summary><p>Try opening FocoNow from Applications again, then return to Privacy &amp; Security. On a work or school Mac, an administrator may control this setting.</p></details>
+        <div class="terminal-guide" aria-labelledby="terminal-title"><h3 id="terminal-title">Still blocked? Copy and open.</h3><div class="command-box"><label for="launch-command">First-launch command</label><textarea id="launch-command" rows="3" readonly spellcheck="false">xattr -dr com.apple.quarantine "/Applications/FocoNow.app" &amp;&amp; open "/Applications/FocoNow.app"</textarea><button class="button button-glass copy-command" type="button" hidden>Copy command</button></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p><p>Press <strong>⌘ Space</strong>, open <strong>Terminal</strong>, paste with <strong>⌘ V</strong>, then press <strong>Return</strong>.</p><p class="command-explanation">For your trusted FocoNow copy in Applications only. Removes its quarantine and does not scan the app or disable global security.</p></div><details><summary>Don’t see Open Anyway?<span aria-hidden="true">+</span></summary><p>Try opening FocoNow from Applications again, then return to Privacy &amp; Security. On a work or school Mac, an administrator may control this setting.</p></details>
         <p class="first-launch-caution">If the alert says the app will damage your computer or contains malware, stop and report it instead of following these steps. A damaged-app alert needs separate troubleshooting.</p>
         <a class="text-link" href="https://support.apple.com/102445">Apple’s first-launch instructions ↗</a>
-      </aside>
-      <p class="install-note">Locally signed preview · Not yet notarized by Apple</p><div class="download-links"><a href="https://github.com/mythosbrain/foconow/releases/tag/v1.19.0">Release notes ↗</a><a href="downloads/FocoNow-Mac-v1.19.0.dmg.sha256" download>Verify download ↗</a></div></div></section>
+      </aside></details>
+      </div>
+    </section>
   </main>
-  <footer class="wrap site-footer"><div><a class="brand" href="#" aria-label="FocoNow, back to top"><img src="assets/mark.svg" width="28" height="28" alt="">FocoNow</a><p>Make room for what matters.</p></div><nav aria-label="Footer navigation"><a href="https://github.com/mythosbrain/foconow">Source code ↗</a><a href="https://github.com/mythosbrain/foconow/issues">Feedback ↗</a><a href="#privacy">Privacy</a></nav><span>Made for your Mac.</span></footer>
+  <footer><div class="wrap footer-row"><a class="brand" href="#top"><img src="assets/mark.svg" width="30" height="30" alt="">FocoNow</a>
+    <nav aria-label="Footer"><a href="https://github.com/mythosbrain/foconow/issues">Feedback ↗</a><a href="#privacy">Privacy</a><a href="#top">Back to top ↑</a></nav></div>
+  </footer>
 </body>
 </html>
